@@ -1437,12 +1437,19 @@ function buildResultCard(best, isBat, isLine1){
   }
 
   const models = best.row.models;
-  const items = [models[best.top.i], ...models.filter((_,i) => i !== best.top.i)];
+  let items = [models[best.top.i], ...models.filter((_,i) => i !== best.top.i)];
   let rightBox = '', stockKeys = new Set();
   if (state.cat === 'display' && state.data.stockReady){
     const hits = stockHits(best.row);
     hits.forEach(h => h.matched.forEach(k => stockKeys.add(k)));
     rightBox = stockMiniBox(hits, models[best.top.i]);
+    /* সার্চ করা মডেল স্টকে না থাকলে: সার্চ করা মডেল ১ম, স্টকের মডেল ২য় থেকে, বাকিগুলো পরে */
+    if (stockKeys.size && !stockKeys.has(compactStr(items[0]))){
+      const rest = items.slice(1);
+      items = [items[0],
+        ...rest.filter(m => stockKeys.has(compactStr(m))),
+        ...rest.filter(m => !stockKeys.has(compactStr(m)))];
+    }
   } else if (state.cat === 'protector' && best.row.glassType){
     const isUV = best.row.glassType === 'UV';
     rightBox = `<span class="cat-tag ${isUV ? 'uv' : 'glass'}">${isUV ? 'UV GLASS' : 'NORMAL GLASS'}</span>`;
@@ -1526,6 +1533,7 @@ function renderDisplays(){
 
   ranked.sort((a,b) => b.top.score - a.top.score || a.idx - b.idx);
   const hasExact = ranked.some(r => r.top.type === 'exact');
+  const exactRows = ranked.filter(r => r.top.type === 'exact');
 
   /* ===== Suggestions (deduped globally by exact-name key) ===== */
   const seen = new Set(), suggestions = [];
@@ -1606,6 +1614,20 @@ function renderDisplays(){
           clickable: true
         });
     }
+  } else if (hasExact && exactRows.length >= 2){
+    /* একই হুবহু মডেল একাধিক লিস্টে আছে → সবগুলো লিস্ট দেখাও, উপরে যাচাইয়ের নোট */
+    const multiNote = `<div class="note-box top"><div class="t">⚠️ একই মডেল ${exactRows.length} টি লিস্টে পাওয়া গেছে</div>` +
+      `<div class="d">এই হুবহু মডেলটি একাধিক লিস্টে আছে। নিচের সবগুলো লিস্ট ভালোভাবে যাচাই করে নিন।</div></div>`;
+    let extra = '';
+    if (useStock && !isBrandOnly && !exactRows.some(r => stockHits(r.row).length > 0)){
+      const sec = ranked.find(r => r.top.type !== 'exact' && stockHits(r.row).length > 0);
+      if (sec) extra = `<div class="lbl-sub">স্টকে আছে এমন আরেকটি মিলে যাওয়া তালিকা</div>` + buildResultCard(sec, isBat, isLine1);
+    }
+    const shownM = new Set();
+    exactRows.forEach(r => r.row.models.forEach(m => shownM.add(compact(m))));
+    const others = suggestNames.filter(n => !shownM.has(compact(n)));
+    html = multiNote + exactRows.map(r => buildResultCard(r, isBat, isLine1)).join('') + extra +
+      (others.length ? noteBoxHTML(others, { clickable: false }) : '');
   } else if (hasExact){
     html = buildResultCard(best, isBat, isLine1) + secondHtml +
       (otherNames.length ? noteBoxHTML(otherNames, { clickable: false }) : '');
@@ -2364,23 +2386,7 @@ function toast(msg, type){
     });
   })();
 
-  /* নতুন সংস্করণ এলে অ্যাপ ব্যাকগ্রাউন্ডে গেলে নিজে রিলোড (ব্যবহারকারী টের পাবে না) */
-  if ('serviceWorker' in navigator){
-    navigator.serviceWorker.addEventListener('message', e => {
-      if (e.data && e.data.type === 'NEW_VERSION'){ window._newVer = true; if (document.hidden) location.reload(); }
-    });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && window._newVer && !(typeof _busy !== 'undefined' && _busy)) location.reload();
-    });
-  }
-
   if ('serviceWorker' in navigator) {
-    const hadController = !!navigator.serviceWorker.controller;
-    let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!hadController || reloaded) return;   // প্রথমবার ইনস্টলে রিলোড নয়, শুধু নতুন সংস্করণ এলে
-      reloaded = true; location.reload();
-    });
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/bt/sw.js', { updateViaCache: 'none' })
         .then(reg => {
@@ -2392,50 +2398,29 @@ function toast(msg, type){
     });
   }
   </script>
-  <!-- Pull-to-Refresh এবং অটো-আপডেট সিস্টেম -->
+  <!-- নিরাপদ Pull-to-Refresh: পেজ রিলোড করে না, শুধু ডেটা রিফ্রেশ করে -->
 <script>
-  // ১. পেজ লোড হলে Service Worker কে নতুন কনটেন্ট চেক করতে বলবে
-  window.addEventListener('load', () => {
-    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
-      navigator.serviceWorker.controller.postMessage({ type: 'CHECK_FOR_UPDATE' });
-    }
-  });
-
-  // ২. Service Worker থেকে Message এলে হ্যান্ডেল করা
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.addEventListener('message', (event) => {
-      if (event.data && event.data.type === 'NEW_VERSION') {
-        // নতুন ভার্সন পাওয়া গেলে ইউজারকে জানানো (চাইলে অটো রিলোড করতে পারেন)
-        console.log('নতুন আপডেট পাওয়া গেছে!');
-      }
-    });
-  }
-
-  // ৩. Pull-to-Refresh ডিটেক্ট করা (Touch Events দিয়ে)
-  let touchStartY = 0;
-  let touchEndY = 0;
-
-  window.addEventListener('touchstart', (e) => {
-    touchStartY = e.changedTouches[0].screenY;
-  }, { passive: true });
-
-  window.addEventListener('touchend', (e) => {
-    touchEndY = e.changedTouches[0].screenY;
-    // যদি ব্যবহারকারী উপরে থেকে নিচে টান দেয় (৫০ পিক্সেলের বেশি) এবং পেজ একদম উপরে থাকে
-    if (touchEndY - touchStartY > 50 && window.scrollY === 0) {
-      if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
-        // Service Worker কে বলবে ক্যাশ bypass করে নতুন ফাইল আনতে
-        navigator.serviceWorker.controller.postMessage({ type: 'FORCE_REFRESH' });
-        // ৩০০ মিলিসেকেন্ড পর পেজ রিলোড করবে, যাতে SW নতুন ফাইল আনতে পারে
-        setTimeout(() => window.location.reload(), 300);
-      } else {
-        window.location.reload();
-      }
-    }
-  }, { passive: true });
+  (function () {
+    let startY = 0, startedAtTop = false, blocked = false;
+    window.addEventListener('touchstart', (e) => {
+      startY = e.touches[0].clientY;
+      startedAtTop = window.scrollY <= 0;
+      blocked = !!(e.target.closest && e.target.closest('.modal-bg.show, input, textarea, select, .dd-menu'));
+    }, { passive: true });
+    window.addEventListener('touchend', (e) => {
+      if (!startedAtTop || blocked) return;
+      const dist = e.changedTouches[0].clientY - startY;
+      if (dist > 120 && window.scrollY <= 0 && typeof refreshAll === 'function') refreshAll();
+      startedAtTop = false;
+    }, { passive: true });
+  })();
 </script>
 </body>
 </html>
+
+
+
+
 
 
 
