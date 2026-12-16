@@ -7,7 +7,7 @@
   <link rel="shortcut icon" type="image/x-icon" href="https://i.imgur.com/rdCzmOh.png" />
 <meta name="theme-color" content="#FFCA33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=Noto+Sans+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="/bt/manifest.json">
 <meta name="theme-color" content="#000000">
   <style>
@@ -629,15 +629,635 @@ textarea.input{resize:vertical;line-height:1.6;font-family:inherit}
 .dd-opt.on{background:#eaf0ff;color:var(--blue)}
 .dd-opt.on::after{content:'✓';font-weight:800}
 .dd-opt.other{color:#8a5a00;border-top:1px dashed var(--stroke-2);border-radius:0 0 8px 8px;margin-top:3px}
+
+/* =====================================================
+   HOME REDESIGN — সাইটের হলুদ + নীল থিম ধরে
+   ===================================================== */
+/* ---- হেডার ---- */
+.head{position:relative;overflow:hidden;align-items:flex-start;
+  background:linear-gradient(135deg,#ffe07a 0%,#ffca33 55%,#f5b800 100%);
+  border-radius:0 0 26px 26px;padding:18px 16px 22px;box-shadow:0 10px 24px -14px rgba(180,120,0,.6)}
+.head::before,.head::after{content:'';position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.28)}
+.head::before{width:150px;height:150px;right:-40px;top:-60px}
+.head::after{width:90px;height:90px;right:70px;bottom:-50px;background:rgba(255,255,255,.18)}
+.hd-brand,.hd-actions{position:relative;z-index:1}
+.hd-title{font-size:20px}
+.hd-greet{margin-top:9px;display:flex;flex-direction:column;gap:1px;color:#3a2e00}
+.hd-greet b{font-size:15px;font-weight:700}
+.hd-greet span{font-size:11.5px;font-weight:500;opacity:.8}
+.hd-btn{background:rgba(255,255,255,.5)}
+
+/* ---- বড় বাটন + শর্টকাট বাটন ---- */
+.hero-wrap{position:relative;margin:6px 6px 18px;container-type:inline-size}
+.hero-big{display:block;width:100%;text-align:left;color:#fff;background:var(--blue);border-radius:0;
+  padding:7cqw 5cqw 21cqw;min-height:46cqw;
+  outline:3px dashed #1f9d55;outline-offset:0;            /* মার্জিন বাটনের ঠিক বাইরে, আলাদা (সবুজ) রঙে */
+  transition:background .15s,transform .12s ease}
+.hero-big:hover{background:#1949b8}
+.hero-big:active{transform:scale(.98);background:#153d9c}
+.hb-row{display:flex;align-items:center;gap:3.5cqw}
+.hb-ico{width:13cqw;height:13cqw;flex:none}
+.hb-div{width:.5cqw;align-self:stretch;min-height:11cqw;background:rgba(255,255,255,.6);flex:none}
+.hb-title{flex:1;text-align:center;font-weight:700;font-size:5.9cqw;line-height:1.3}
+.hb-go{font-size:8cqw;font-weight:700;line-height:1;flex:none}
+
+.hero-short{position:absolute;right:3cqw;bottom:3cqw;width:57%;
+  display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:3cqw 4cqw;
+  background:#ffca33;color:#1b1b1b;font-weight:700;font-size:4.2cqw;border-radius:0;
+  border:.9cqw dashed #fff;background-clip:padding-box;   /* সাদা কাটা কাটা মার্জিন; ফাঁকে নীল দেখা যায় */
+  transition:background .15s,transform .12s ease}
+.hero-short:hover{background:#f5b800}
+.hero-short:active{transform:scale(.94);background:#e5a900}
+.hs-go{font-size:5.6cqw;line-height:1}
+
+/* ---- সেকশন কার্ড ও টাইটেল ---- */
+.sec-card{border-radius:16px;box-shadow:0 6px 20px -14px rgba(16,24,40,.35)}
+.sec-title-bar{position:relative;padding:13px 15px 13px 26px;font-weight:700;font-size:14.5px}
+.sec-title-bar::before{content:'';position:absolute;left:13px;top:50%;width:5px;height:18px;margin-top:-9px;
+  border-radius:3px;background:linear-gradient(180deg,#ffca33,#1e56d8)}
+
+/* ---- স্ট্যাটস কার্ড ---- */
+.stats-card{border-top:4px solid var(--blue)}
+.stats-card .sc-top{background:linear-gradient(180deg,#f3f7ff,#fff)}
+.sc-val{font-size:22px}
+.sc-cell{transition:.15s}
+.sc-cell:active{transform:scale(.96)}
+
+/* ---- টাইল আইকন ---- */
+.tile .ico{box-shadow:0 8px 16px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.7);transition:.18s}
+.tile:active .ico{transform:translateY(2px)}
+.c1{background:linear-gradient(145deg,#fff5d6,#ffe08a)}
+.c2{background:linear-gradient(145deg,#e9f1ff,#bfd5ff)}
+.c3{background:linear-gradient(145deg,#e8f8ee,#b5e6c8)}
+.c4{background:linear-gradient(145deg,#ffeceb,#ffc4c0)}
+
+/* ---- দোকান সম্পর্কে ---- */
+.about{background:linear-gradient(180deg,#fffbea,#fff);margin:12px 12px 4px;border:1px solid #f3e2a3;border-radius:12px;padding:14px 15px 10px}
+.people li{padding:8px 10px;background:#f7f9fc;border:1px solid var(--stroke-2);border-radius:12px}
+.people .av{background:linear-gradient(145deg,#ffe07a,#ffca33)}
+
+/* ---- হোম খোলার সময় ধাপে ধাপে ভেসে ওঠা ---- */
+#view-home.active > *{animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both}
+#view-home.active > *:nth-child(2){animation-delay:.06s}
+#view-home.active > *:nth-child(3){animation-delay:.12s}
+#view-home.active > *:nth-child(4){animation-delay:.18s}
+#view-home.active > *:nth-child(5){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){#view-home.active > *{animation:none}}
+
+/* =====================================================
+   সব পেইজ — একই হলুদ + নীল থিম
+   ===================================================== */
+:root{--r:14px;--shadow-sm:0 4px 14px -10px rgba(16,24,40,.35);--shadow-md:0 10px 26px -16px rgba(16,24,40,.45)}
+
+/* ---- পেইজের টপ ব্যানার (কম্বো, ডিসপ্লে, অর্ডার, কার্ট, স্টক, সেল) ---- */
+.vhead,.page-head{position:relative;margin:-12px -12px 14px;padding:14px 12px 18px;gap:10px;
+  background:linear-gradient(135deg,#ffe07a 0%,#ffca33 60%,#f5b800 100%);
+  border-radius:0 0 24px 24px;box-shadow:0 10px 22px -14px rgba(180,120,0,.65);overflow:hidden}
+.vhead::after,.page-head::after{content:'';position:absolute;right:-30px;top:-50px;width:120px;height:120px;border-radius:50%;
+  background:rgba(255,255,255,.26);pointer-events:none}
+.vhead > *,.page-head > *{position:relative;z-index:1}
+.vhead .vtitle,.page-title{color:#1b1b1b;font-family:'Hind Siliguri','Poppins',sans-serif;font-size:18px;font-weight:700}
+.vhead .back-btn,.page-head .back-btn{background:rgba(255,255,255,.65);border:0;color:#1b1b1b;box-shadow:0 4px 10px -6px rgba(0,0,0,.35)}
+.vhead .back-btn:active,.page-head .back-btn:active{transform:scale(.93)}
+.vhead .view-toggle{background:rgba(255,255,255,.55);border:0}
+.vhead .add-btn{border-radius:10px;width:34px;height:34px;background:#1e56d8;box-shadow:0 6px 14px -8px rgba(30,86,216,.95)}
+.vhead .add-btn:active{transform:scale(.92)}
+.ph-actions .btn-blue.sm{box-shadow:0 5px 12px -8px rgba(30,86,216,.9)}
+.ph-actions .btn-blue.ghost{background:rgba(255,255,255,.75)}
+
+/* ---- কম্বো সাপোর্ট: টাইলগুলো কার্ড ---- */
+#view-combo .grid.g3{gap:10px;padding:14px 12px}
+#view-combo .tile.big{padding:14px 4px 11px;border-radius:16px;background:#f7f9fd;border:1px solid var(--stroke-2);
+  font-weight:600;box-shadow:var(--shadow-sm);transition:.15s}
+#view-combo .tile.big:hover{border-color:#b9cffa;background:#fff}
+#view-combo .tile.big:active{transform:scale(.95);background:#eaf0ff}
+#view-combo .tile.big .ico{box-shadow:0 8px 14px -10px rgba(0,0,0,.5)}
+.sec-foot{padding:2px 15px 16px}
+
+/* ---- সার্চ বক্স ---- */
+.search input{padding:12px 36px 12px 40px;border-radius:14px;font-size:13.5px;box-shadow:var(--shadow-sm)}
+.search svg{left:14px;width:16px;height:16px;color:#1e56d8}
+
+/* ---- ট্যাব ---- */
+.tabs{padding:2px 1px 8px}
+.tab-btn{padding:8px 15px;font-size:12px;box-shadow:var(--shadow-sm);transition:.15s}
+.tab-btn:active{transform:scale(.95)}
+.tab-btn.active{background:linear-gradient(135deg,#2c68f0,#1e56d8);box-shadow:0 8px 16px -10px rgba(30,86,216,.95)}
+
+/* ---- তালিকার কার্ড ---- */
+.list{gap:9px}
+.row,.st-item,.set-card{border-radius:var(--r);box-shadow:var(--shadow-sm);border:1px solid var(--stroke-2);transition:.15s}
+.row{padding:11px 13px;position:relative;border-left:4px solid #ffca33}
+.row:hover,.st-item:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.row-name{font-size:13.5px;font-weight:700}
+.row-price{font-size:13.5px;color:#1e56d8}
+.row-sub{font-size:11px}
+.st-item{padding:11px 13px;border-left:4px solid #1e56d8}
+.st-item .nm{font-size:13.5px}
+.st-item .pr{color:#b36b00;font-weight:600}
+.row-actions{gap:6px;margin-top:8px}
+.btn-xs{padding:5px 11px;font-size:11px;border-radius:8px;font-weight:700}
+.btn-xs:active{transform:scale(.95)}
+.set-card{padding:13px 13px 13px 14px}
+.set-card::before{width:5px}
+.m-item{border-radius:10px;font-weight:600;box-shadow:0 2px 6px -4px rgba(16,24,40,.25)}
+.m-item.hit{box-shadow:0 4px 10px -6px rgba(229,161,0,.8)}
+.line1-body{border-radius:12px;box-shadow:var(--shadow-sm)}
+.note-box{border-radius:14px}
+.bat-head{border-radius:14px;box-shadow:var(--shadow-sm)}
+.stock-mini{border-radius:12px}
+.qty-pill{font-size:14px;padding:5px 11px;box-shadow:0 3px 8px -6px rgba(0,0,0,.35)}
+.badge,.sbadge{font-weight:700}
+
+/* ---- স্টক/সেল পরিসংখ্যান ---- */
+.stats{gap:10px}
+.stat{padding:13px 12px;border-radius:14px;box-shadow:var(--shadow-sm);border-top:3px solid #1e56d8}
+.stat.g{border-top-color:#1f9d55}.stat.r{border-top-color:#d93b3b}.stat.o{border-top-color:#f59e0b}.stat.y{border-top-color:#1e56d8}
+.stat .v{font-size:22px}
+.stat .l{font-size:11px;font-weight:600}
+.sec-title{margin:18px 3px 9px;font-size:12.5px;color:#2a3140}
+.sec-title::before{content:'';width:4px;height:14px;border-radius:2px;margin-right:8px;background:linear-gradient(180deg,#ffca33,#1e56d8);display:inline-block;vertical-align:-2px}
+.sec-title{justify-content:flex-start}.sec-title b{margin-left:auto}
+
+/* ---- ব্র্যান্ড বাটন ---- */
+.brands{gap:9px;padding:20px 4px 8px}
+.brand-btn{padding:9px 17px;font-size:12.5px;box-shadow:var(--shadow-sm)}
+.brand-btn:hover{border-color:#ffca33;background:#fff8e1}
+.brand-hint{font-size:11.5px;color:#4a5263;font-weight:600}
+
+/* ---- নিচের মেনু ---- */
+.bnav{border-radius:22px 22px 0 0;border-top:0;overflow:hidden;box-shadow:0 -10px 28px -14px rgba(0,0,0,.4)}
+.bnav button{padding:9px 4px 8px;font-weight:600;transition:.18s}
+.bnav button.active{color:#1b1b1b;background:linear-gradient(180deg,#ffeaa3 0%,#fff 100%)}
+.bnav button.active::before{left:28%;right:28%;height:4px;border-radius:0 0 4px 4px;background:#1e56d8}
+.bnav button.active svg{color:#1e56d8;transform:translateY(-1px)}
+.bnav button:active{transform:scale(.95)}
+
+/* ---- পপআপ/ফর্ম ---- */
+.modal-bg{background:rgba(15,20,30,.55);backdrop-filter:blur(3px)}
+.modal{border-radius:26px 26px 0 0;padding:22px 16px 26px;position:relative}
+.modal::before{content:'';position:absolute;top:8px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:2px;background:#d3d8e2}
+.modal-head h3{font-family:'Hind Siliguri','Poppins',sans-serif;font-size:16px;font-weight:700}
+.modal-close{border-radius:50%;width:32px;height:32px}
+.field label{font-size:11.5px;color:#4a5263}
+.input{padding:11px 13px;border-radius:12px;font-size:13.5px}
+.btn-primary{padding:13px 14px;border-radius:13px;font-size:14px;background:linear-gradient(135deg,#2c68f0,#1e56d8)}
+.btn-primary:active{transform:scale(.98)}
+.btn-line{border-radius:13px;padding:12px}
+.sugg-item{border-radius:12px;box-shadow:var(--shadow-sm)}
+.sel-card{border-radius:14px}
+.month-sel{border-radius:12px;padding:11px 13px;box-shadow:var(--shadow-sm)}
+.hint{border-radius:12px}
+.toast{border-radius:14px;padding:11px 16px;font-size:12.5px}
+.empty{padding:44px 16px}
+.empty svg{width:44px;height:44px}
+.empty h4{font-size:14px}
+.loadline{padding:30px 0;font-weight:600}
+
+/* ---- পেইজ বদলের এনিমেশন ---- */
+.view.active{animation:fadeUp .35s cubic-bezier(.2,.8,.2,1)}
+
+/* ===== হেডার লাইভ ওয়েদার (ডেমো থেকে) ===== */
+/* ========== LIVE WEATHER SCENE ========== */
+.wx{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  border-radius:0 0 26px 26px;
+  pointer-events:none;
+}
+
+/* Base sky */
+.wx-sky{
+  position:absolute;
+  inset:0;
+  transition: background 2.2s ease;
+}
+
+/* ---- Realistic sky presets ---- */
+.wx-sky.s-clear-morning{
+  background:
+    radial-gradient(ellipse 80% 60% at 75% 20%, rgba(255,220,140,0.55) 0%, transparent 55%),
+    linear-gradient(180deg, #3d6ea8 0%, #6a9fd4 28%, #a8c8e8 55%, #f0c878 82%, #f5d060 100%);
+}
+.wx-sky.s-clear-day{
+  background:
+    radial-gradient(ellipse 70% 50% at 78% 12%, rgba(255,240,180,0.5) 0%, transparent 50%),
+    linear-gradient(180deg, #2f6cb0 0%, #4a90d0 25%, #7eb8e8 55%, #b8d8f0 80%, #e8d090 100%);
+}
+.wx-sky.s-clear-evening{
+  background:
+    radial-gradient(ellipse 90% 70% at 85% 55%, rgba(255,140,60,0.45) 0%, transparent 55%),
+    linear-gradient(180deg, #1e2a55 0%, #4a3a78 22%, #c06040 52%, #e89030 78%, #f0c050 100%);
+}
+.wx-sky.s-clear-night{
+  background:
+    radial-gradient(ellipse 50% 40% at 72% 25%, rgba(180,200,230,0.12) 0%, transparent 50%),
+    linear-gradient(180deg, #060b16 0%, #0e1828 35%, #162030 70%, #1c2838 100%);
+}
+.wx-sky.s-cloudy-day{
+  background: linear-gradient(180deg, #5a6e88 0%, #7a8ea8 30%, #9aacc0 60%, #c0c8b0 100%);
+}
+.wx-sky.s-cloudy-night{
+  background: linear-gradient(180deg, #0c1018 0%, #161e28 40%, #222c38 100%);
+}
+.wx-sky.s-rain-day{
+  background: linear-gradient(180deg, #3e4a5a 0%, #4e5c6c 30%, #627280 65%, #7a8890 100%);
+}
+.wx-sky.s-rain-night{
+  background: linear-gradient(180deg, #080c12 0%, #121820 45%, #1c2630 100%);
+}
+.wx-sky.s-storm{
+  background: linear-gradient(180deg, #1a222c 0%, #2a3440 40%, #3a4650 100%);
+}
+.wx-sky.s-fog-day{
+  background: linear-gradient(180deg, #7a8494 0%, #98a2b0 40%, #b8c0c8 75%, #d0c8a8 100%);
+}
+.wx-sky.s-fog-night{
+  background: linear-gradient(180deg, #12161e 0%, #1e2630 50%, #2c3640 100%);
+}
+
+/* Season tint overlays */
+.wx-season{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  transition: background 2s ease, opacity 2s ease;
+  opacity:0.22;
+  mix-blend-mode: soft-light;
+}
+.wx-season.winter{ background: linear-gradient(180deg, #a0c0e0, #c8d8e8); opacity:0.28; }
+.wx-season.summer{ background: linear-gradient(180deg, #f0c060, #e8a040); opacity:0.2; }
+.wx-season.monsoon{ background: linear-gradient(180deg, #406060, #508070); opacity:0.25; }
+.wx-season.autumn{ background: linear-gradient(180deg, #d09040, #c07030); opacity:0.22; }
+
+/* Sun */
+.wx-sun{
+  position:absolute;
+  width:70px; height:70px;
+  border-radius:50%;
+  z-index:2;
+  transition: all 2s ease;
+  background:
+    radial-gradient(circle at 35% 35%,
+      #fffdf0 0%,
+      #fff0a0 18%,
+      #ffd040 42%,
+      #ffb020 68%,
+      rgba(255,160,20,0.25) 88%,
+      transparent 100%);
+  box-shadow:
+    0 0 25px 8px rgba(255,200,60,0.55),
+    0 0 55px 20px rgba(255,170,40,0.25),
+    0 0 90px 35px rgba(255,140,20,0.1);
+  top:6%;
+  right:10%;
+  opacity:0;
+  transform: scale(0.85);
+}
+.wx-sun.show{ opacity:1; transform: scale(1); }
+.wx-sun.low{
+  top:38%;
+  right:5%;
+  width:56px; height:56px;
+  box-shadow:
+    0 0 20px 6px rgba(255,160,50,0.5),
+    0 0 45px 16px rgba(255,120,30,0.22);
+}
+
+/* Moon */
+.wx-moon{
+  position:absolute;
+  width:46px; height:46px;
+  border-radius:50%;
+  z-index:2;
+  top:10%;
+  right:12%;
+  background:
+    radial-gradient(circle at 38% 38%,
+      #f4f7fa 0%,
+      #d8e0e8 45%,
+      #a8b4c0 100%);
+  box-shadow:
+    0 0 18px 5px rgba(200,215,235,0.3),
+    inset -6px -4px 10px rgba(0,0,0,0.08);
+  opacity:0;
+  transition: opacity 2s ease;
+}
+.wx-moon.show{ opacity:0.92; }
+
+/* Clouds — realistic soft layered masses (not cartoon) */
+.wx-clouds{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+/* Each cloud is a soft multi-layer blob using radial gradients */
+.cloud{
+  position:absolute;
+  pointer-events:none;
+  transition: opacity 1.6s ease, filter 1.6s ease;
+  will-change: transform;
+}
+
+/* Core soft body */
+.cloud .body{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse 70% 55% at 35% 45%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.55) 40%, transparent 72%),
+    radial-gradient(ellipse 60% 50% at 65% 40%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.4) 45%, transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 60%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.25) 50%, transparent 75%);
+  filter: blur(4px);
+  opacity:0.85;
+}
+
+/* Secondary soft veil for depth */
+.cloud .veil{
+  position:absolute;
+  inset:-15% -10%;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse 85% 65% at 40% 50%, rgba(255,255,255,0.45) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 55% at 70% 45%, rgba(255,255,255,0.35) 0%, transparent 60%);
+  filter: blur(10px);
+  opacity:0.7;
+}
+
+/* Subtle underside shadow for volume */
+.cloud .shade{
+  position:absolute;
+  left:8%; right:8%; bottom:5%;
+  height:40%;
+  border-radius:50%;
+  background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(160,175,195,0.22) 0%, transparent 70%);
+  filter: blur(6px);
+  opacity:0.6;
+}
+
+/* Positions & sizes — irregular natural proportions */
+.cloud.a{
+  width:160px; height:70px;
+  top:4%; left:-30%;
+  animation: cDriftA 70s linear infinite;
+}
+.cloud.b{
+  width:200px; height:85px;
+  top:16%; left:20%;
+  opacity:0.75;
+  animation: cDriftB 95s linear infinite;
+}
+.cloud.c{
+  width:130px; height:58px;
+  top:2%; right:-25%;
+  opacity:0.7;
+  animation: cDriftC 80s linear infinite reverse;
+}
+.cloud.d{
+  width:110px; height:50px;
+  top:24%; left:50%;
+  opacity:0.5;
+  animation: cDriftA 110s linear infinite;
+  animation-delay: -35s;
+}
+.cloud.e{
+  width:145px; height:62px;
+  top:10%; left:60%;
+  opacity:0.55;
+  animation: cDriftB 88s linear infinite reverse;
+  animation-delay: -15s;
+}
+
+/* Weather variants */
+.cloud.heavy .body{
+  background:
+    radial-gradient(ellipse 70% 55% at 35% 45%, rgba(230,235,242,0.95) 0%, rgba(200,210,222,0.6) 40%, transparent 72%),
+    radial-gradient(ellipse 60% 50% at 65% 40%, rgba(220,228,238,0.9) 0%, rgba(190,200,215,0.45) 45%, transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 60%, rgba(210,220,232,0.75) 0%, rgba(180,192,210,0.3) 50%, transparent 75%);
+}
+.cloud.heavy .veil{
+  background:
+    radial-gradient(ellipse 85% 65% at 40% 50%, rgba(200,210,225,0.5) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 55% at 70% 45%, rgba(185,198,215,0.4) 0%, transparent 60%);
+}
+.cloud.heavy .shade{
+  background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(120,135,155,0.28) 0%, transparent 70%);
+}
+
+.cloud.night .body{
+  background:
+    radial-gradient(ellipse 70% 55% at 35% 45%, rgba(140,155,175,0.55) 0%, rgba(100,115,140,0.3) 40%, transparent 72%),
+    radial-gradient(ellipse 60% 50% at 65% 40%, rgba(130,145,165,0.45) 0%, rgba(90,105,130,0.25) 45%, transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 60%, rgba(120,135,155,0.35) 0%, transparent 75%);
+}
+.cloud.night .veil{
+  background:
+    radial-gradient(ellipse 85% 65% at 40% 50%, rgba(110,125,150,0.3) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 55% at 70% 45%, rgba(100,115,140,0.25) 0%, transparent 60%);
+}
+.cloud.night .shade{ opacity:0.35; }
+
+.cloud.hide{ opacity:0 !important; visibility:hidden; }
+
+@keyframes cDriftA{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(160vw); }
+}
+@keyframes cDriftB{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(140vw); }
+}
+@keyframes cDriftC{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(-155vw); }
+}
+
+/* Rain */
+.wx-rain{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  overflow:hidden;
+  opacity:0;
+  transition: opacity 1s ease;
+}
+.wx-rain.show{ opacity:1; }
+.drop{
+  position:absolute;
+  width:1.4px;
+  background: linear-gradient(to bottom,
+    rgba(255,255,255,0) 0%,
+    rgba(220,235,255,0.55) 40%,
+    rgba(180,210,240,0.35) 100%);
+  border-radius:1px;
+  animation: dropFall linear infinite;
+}
+@keyframes dropFall{
+  0%{ transform: translateY(-15px) translateX(0); opacity:0; }
+  12%{ opacity:0.75; }
+  100%{ transform: translateY(130px) translateX(-6px); opacity:0.1; }
+}
+
+/* Fog */
+.wx-fog{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  overflow:hidden;
+  opacity:0;
+  transition: opacity 1.8s ease;
+}
+.wx-fog.show{ opacity:1; }
+.fog-band{
+  position:absolute;
+  left:-15%;
+  width:130%;
+  height:40px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255,255,255,0.22) 25%,
+    rgba(255,255,255,0.32) 50%,
+    rgba(255,255,255,0.22) 75%,
+    transparent 100%);
+  filter: blur(8px);
+  border-radius:50%;
+  animation: fogSlide 18s ease-in-out infinite;
+}
+@keyframes fogSlide{
+  0%,100%{ transform: translateX(-30px); opacity:0.4; }
+  50%{ transform: translateX(30px); opacity:0.7; }
+}
+
+/* Stars */
+.wx-stars{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  opacity:0;
+  transition: opacity 2s ease;
+}
+.wx-stars.show{ opacity:1; }
+.star{
+  position:absolute;
+  width:2px; height:2px;
+  background:#fff;
+  border-radius:50%;
+  box-shadow: 0 0 4px 1px rgba(255,255,255,0.55);
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%,100%{ opacity:0.25; transform: scale(0.8); }
+  50%{ opacity:1; transform: scale(1.15); }
+}
+
+/* Bottom light wash */
+.wx-wash{
+  position:absolute;
+  inset:0;
+  z-index:6;
+  pointer-events:none;
+  background: linear-gradient(180deg,
+    rgba(0,0,0,0.06) 0%,
+    transparent 35%,
+    rgba(255,190,40,0.12) 100%);
+  transition: background 1.8s ease;
+}
+.wx-wash.dark{
+  background: linear-gradient(180deg,
+    rgba(0,0,0,0.28) 0%,
+    rgba(0,0,0,0.12) 45%,
+    rgba(0,0,0,0.22) 100%);
+}
+
+/* Content above weather */
+.hd-brand,.hd-actions{ position:relative; z-index:10; }
+
+/* Text contrast */
+.head.t-dark .hd-title{ color:#1a1a1a; text-shadow:0 1px 0 rgba(255,255,255,0.2); }
+.head.t-dark .hd-sub{ color:#3d3208; }
+.head.t-dark .hd-greet, .head.t-dark .hd-greet b, .head.t-dark .hd-greet span{ color:#2e2500; }
+.head.t-dark .hd-btn{ background:rgba(255,255,255,0.48); color:#1a1a1a; }
+
+.head.t-light .hd-title{ color:#f8fafc; text-shadow:0 1px 4px rgba(0,0,0,0.5); }
+.head.t-light .hd-sub{ color:rgba(255,255,255,0.78); text-shadow:0 1px 2px rgba(0,0,0,0.4); }
+.head.t-light .hd-greet, .head.t-light .hd-greet b, .head.t-light .hd-greet span{
+  color:#f1f5f9; text-shadow:0 1px 3px rgba(0,0,0,0.45);
+}
+.head.t-light .hd-btn{ background:rgba(255,255,255,0.16); color:#f8fafc; }
+.head.t-light .hd-btn:active{ background:rgba(0,0,0,0.22); }
+
+/* ---- মূল সাইটের হেডারকে ডেমোর মতো করা: আগের গোল ডেকোরেশন বাদ, ওয়েদার সিন ব্যাকগ্রাউন্ড ---- */
+.head{background:#f5b800;min-height:122px;transition:box-shadow 1.2s ease}
+.head::before,.head::after{display:none}
+.hd-wxtxt{position:absolute;right:16px;bottom:8px;z-index:10;font-size:10px;font-weight:600;letter-spacing:.2px;
+  line-height:1.2;color:#2e2500;opacity:.92;pointer-events:none;white-space:nowrap;transition:color 1.2s ease}
+.head.t-light .hd-wxtxt{color:#f1f5f9;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.wx-sun,.wx-moon{transition:left 2s ease,top 2s ease,opacity 2s ease,width 2s ease,height 2s ease,transform 2s ease}
+
+/* ---- তারিখ ও তাপমাত্রার পরিষ্কার সংখ্যা ---- */
+.hd-greet .hd-num,.hd-temp{font-family:'Noto Sans Bengali',sans-serif}
+.hd-greet span.hd-date{opacity:1;font-weight:600}
+.hd-greet span.hd-num{font-size:12.5px;font-weight:700;opacity:1}
+
+/* ---- নিচে ডানে: দিবস ও তাপমাত্রা ---- */
+.hd-info{position:absolute;right:30px;bottom:8px;z-index:10;max-width:46%;text-align:right;
+  font-size:10px;font-weight:600;line-height:1.35;pointer-events:none}
+.hd-temp{font-size:11px;font-weight:700}
+
+/* ---- আকাশ অনুযায়ী লেখার রং ---- */
+.head{--t1:#fff;--t2:#fff;--sh:0 1px 2px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.55);
+  --scrim:linear-gradient(90deg,rgba(6,20,44,.55),rgba(6,20,44,.34) 60%,rgba(6,20,44,.22)),linear-gradient(0deg,rgba(6,20,44,.34),transparent 60%);
+  --btn:rgba(0,0,0,.28)}
+.head[data-sky="s-clear-morning"]{--t1:#fff6c7}
+.head[data-sky="s-clear-evening"]{--t1:#ffe9a8}
+.head[data-sky="s-clear-night"],.head[data-sky="s-cloudy-night"],.head[data-sky="s-rain-night"]{--t1:#ffd75e;--t2:#f1f5f9;--scrim:none;--btn:rgba(255,255,255,.16)}
+.head[data-sky="s-storm"]{--t1:#ffe27a;--scrim:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18))}
+.head[data-sky="s-fog-day"]{--t1:#08152b;--t2:#0f1f38;--sh:0 1px 2px rgba(255,255,255,.9),0 0 8px rgba(255,255,255,.7);
+  --scrim:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.34));--btn:rgba(255,255,255,.6)}
+.head .wx-wash,.head .wx-wash.dark{background:var(--scrim)}
+.head[data-sky] .hd-title{color:var(--t1);text-shadow:var(--sh)}
+.head[data-sky] .hd-sub,.head[data-sky] .hd-greet,.head[data-sky] .hd-greet b,.head[data-sky] .hd-greet span,.head[data-sky] .hd-info{color:var(--t2);text-shadow:var(--sh)}
+.head[data-sky] .hd-btn{background:var(--btn);color:var(--t2)}
+
+/* ব্রাউজারের নিজস্ব টেনে-রিলোড বন্ধ */
+html{overscroll-behavior-y:contain}
 </style>
 </head>
 <body>
 <div id="app">
 
-<header class="head" id="mainHeader">
+<header class="head t-dark" id="mainHeader" data-sky="s-clear-day">
+  <div class="wx" id="wx" aria-hidden="true">
+    <div class="wx-sky s-clear-day" id="wxSky"></div>
+    <div class="wx-season" id="wxSeason"></div>
+    <div class="wx-stars" id="wxStars"></div>
+    <div class="wx-sun" id="wxSun"></div>
+    <div class="wx-moon" id="wxMoon"></div>
+    <div class="wx-clouds" id="wxClouds">
+      <div class="cloud a"><div class="body"></div><div class="veil"></div><div class="shade"></div></div>
+      <div class="cloud b"><div class="body"></div><div class="veil"></div><div class="shade"></div></div>
+      <div class="cloud c"><div class="body"></div><div class="veil"></div><div class="shade"></div></div>
+      <div class="cloud d"><div class="body"></div><div class="veil"></div><div class="shade"></div></div>
+      <div class="cloud e"><div class="body"></div><div class="veil"></div><div class="shade"></div></div>
+    </div>
+    <div class="wx-fog" id="wxFog">
+      <div class="fog-band" style="top:15%;animation-delay:0s"></div>
+      <div class="fog-band" style="top:38%;animation-delay:3s;height:34px"></div>
+      <div class="fog-band" style="top:58%;animation-delay:6s;height:30px"></div>
+    </div>
+    <div class="wx-rain" id="wxRain"></div>
+    <div class="wx-wash" id="wxWash"></div>
+  </div>
+  <div class="hd-info"><div id="hdDay"></div><div class="hd-temp" id="hdWxTxt"></div></div>
   <div class="hd-brand">
     <div class="hd-title">BISMILLAH TELICOM</div>
     <div class="hd-sub">DHAMRAI BAZAR • DHAKA-1350</div>
+    <div class="hd-greet" id="hdGreet"></div>
   </div>
   <div class="hd-actions">
     <button class="hd-btn" id="hdRefresh" onclick="refreshAll()" aria-label="রিফ্রেশ"><svg class="hd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span class="old-tag" id="oldTag">OLD DATA</span></button>
@@ -660,15 +1280,24 @@ textarea.input{resize:vertical;line-height:1.6;font-family:inherit}
       </div>
     </div>
 
-    <div class="sec-card promo-card">
-      <div class="promo">
-        <div class="promo-ico">🔎</div>
-        <div class="promo-txt">
-          <h4>কম্বো চেক করুন</h4>
-          <p>ফোন মডেল লিখে ডিসপ্লে, গ্লাস, ব্যাটারি, ফ্রেম ও ব্যাক কভারের কম্বো দেখুন।</p>
-          <div class="promo-btns"><button class="btn-blue" onclick="go('parts','display')">📱 ডিসপ্লে চেক করুন</button><button class="btn-blue ghost" onclick="go('combo')">কম্বো সাপোর্ট খুলুন</button></div>
-        </div>
-      </div>
+    <!-- বড় বাটন + ভেতরের আলাদা শর্টকাট বাটন (দুটো পাশাপাশি আলাদা এলিমেন্ট, তাই অ্যানিমেশনও আলাদা) -->
+    <div class="hero-wrap">
+      <button class="hero-big" onclick="go('combo')" aria-label="সকল ইউনিভার্সাল কম্বো লিস্ট">
+        <span class="hb-row">
+          <svg class="hb-ico" viewBox="0 0 64 64" fill="#fff" aria-hidden="true">
+            <path d="M12 8h22a6 6 0 0 1 6 6v14h-4V14a2 2 0 0 0-2-2H12a2 2 0 0 0-2 2v34a2 2 0 0 0 2 2h14v4H12a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z"/>
+            <rect x="14" y="18" width="5" height="5" rx="1"/><rect x="23" y="18" width="5" height="5" rx="1"/><rect x="32" y="18" width="5" height="5" rx="1"/>
+            <rect x="14" y="27" width="5" height="5" rx="1"/><rect x="23" y="27" width="5" height="5" rx="1"/><rect x="32" y="27" width="5" height="5" rx="1"/>
+            <rect x="14" y="36" width="5" height="5" rx="1"/><rect x="23" y="36" width="5" height="5" rx="1"/>
+            <circle cx="40" cy="40" r="11" fill="none" stroke="#fff" stroke-width="4"/>
+            <path d="M48 48l9 9" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <span class="hb-div"></span>
+          <span class="hb-title">সকল ইউনিভার্সাল কম্বো লিস্ট</span>
+          <span class="hb-go" aria-hidden="true">›</span>
+        </span>
+      </button>
+      <button class="hero-short" onclick="go('parts','display')"><span>শর্টকাট ডিসপ্লে</span><span class="hs-go" aria-hidden="true">›</span></button>
     </div>
 
     <div class="sec-card">
@@ -2327,8 +2956,64 @@ function toast(msg, type){
   });
 })();
 
+/* ===== শুভেচ্ছা, তারিখ ও দিবস (বাংলাদেশ সময়, UTC+6) ===== */
+const HIJRI_OFFSET = -1;   // চাঁদ দেখা অনুযায়ী হিজরি তারিখ মেলাতে: -2, -1 বা 0
+const NATIONAL_DAYS = {   // 'মাস-দিন'
+  '1-2':['জাতীয় সমাজসেবা দিবস'], '2-5':['জাতীয় গ্রন্থাগার দিবস'],
+  '2-21':['শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস'], '3-1':['জাতীয় বীমা দিবস'],
+  '3-2':['জাতীয় ভোটার দিবস'], '3-6':['জাতীয় পাট দিবস'], '3-8':['আন্তর্জাতিক নারী দিবস'],
+  '3-10':['জাতীয় দুর্যোগ প্রস্তুতি দিবস'], '3-25':['গণহত্যা দিবস'],
+  '3-26':['মহান স্বাধীনতা ও জাতীয় দিবস'], '4-3':['জাতীয় চলচ্চিত্র দিবস'],
+  '4-7':['বিশ্ব স্বাস্থ্য দিবস'], '4-17':['ঐতিহাসিক মুজিবনগর দিবস'], '5-1':['মহান মে দিবস'],
+  '5-21':['জাতীয় চা দিবস'], '5-28':['নিরাপদ মাতৃত্ব দিবস'], '6-5':['বিশ্ব পরিবেশ দিবস'],
+  '6-26':['আন্তর্জাতিক মাদকবিরোধী দিবস'], '7-6':['জাতীয় পল্লী উন্নয়ন দিবস'],
+  '7-11':['বিশ্ব জনসংখ্যা দিবস'], '7-16':['জুলাই শহীদ দিবস'], '7-23':['জাতীয় পাবলিক সার্ভিস দিবস'],
+  '8-5':['জুলাই গণঅভ্যুত্থান দিবস'], '8-9':['জাতীয় জ্বালানি নিরাপত্তা দিবস'],
+  '9-8':['আন্তর্জাতিক সাক্ষরতা দিবস'], '9-27':['বিশ্ব পর্যটন দিবস'],
+  '10-2':['জাতীয় উৎপাদনশীলতা দিবস'], '10-5':['বিশ্ব শিক্ষক দিবস'],
+  '10-13':['আন্তর্জাতিক দুর্যোগ প্রশমন দিবস'], '10-16':['বিশ্ব খাদ্য দিবস'],
+  '10-20':['জাতীয় পরিসংখ্যান দিবস'], '10-22':['জাতীয় নিরাপদ সড়ক দিবস'],
+  '11-7':['জাতীয় বিপ্লব ও সংহতি দিবস'],
+  '12-9':['বেগম রোকেয়া দিবস','আন্তর্জাতিক দুর্নীতিবিরোধী দিবস'], '12-16':['মহান বিজয় দিবস']
+};
+const HIJRI_DAYS = {      // 'হিজরি মাস-দিন'
+  '10-1':'পবিত্র ঈদুল ফিতর', '12-10':'পবিত্র ঈদুল আজহা', '3-12':'পবিত্র ঈদে মিলাদুন্নবী (সা.)',
+  '7-27':'পবিত্র শবে মেরাজ', '8-15':'পবিত্র শবে বরাত', '9-1':'পবিত্র মাহে রমজানের শুরু',
+  '9-27':'পবিত্র শবে কদর', '1-10':'পবিত্র আশুরা'
+};
+function monthDay(locale, date){
+  const parts = new Intl.DateTimeFormat(locale, { timeZone:'UTC', month:'numeric', day:'numeric' }).formatToParts(date);
+  const get = t => parseInt(parts.find(x => x.type === t).value, 10);
+  return get('month') + '-' + get('day');
+}
+function daysFor(dhaka){
+  const list = (NATIONAL_DAYS[monthDay('en-US', dhaka)] || []).slice();
+  try{
+    const h = new Date(dhaka.getTime() + HIJRI_OFFSET * 864e5);
+    const name = HIJRI_DAYS[monthDay('en-US-u-ca-islamic-umalqura', h)];
+    if (name) list.push(name);
+  }catch(e){}
+  return list;
+}
+function updateHeaderDate(){
+  try{
+    const dhaka = new Date(Date.now() + 6 * 36e5);   // UTC ঘরগুলোই এখন বাংলাদেশের সময়
+    const h = dhaka.getUTCHours();
+    const w = (h >= 5 && h < 12) ? 'শুভ সকাল' : (h >= 12 && h < 15) ? 'শুভ দুপুর' : (h >= 15 && h < 18) ? 'শুভ বিকাল' : (h >= 18 && h < 20) ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি';
+    const t = dhaka.toLocaleDateString('bn-BD', { timeZone:'UTC', weekday:'long', day:'numeric', month:'long' })
+      .replace(/[০-৯0-9]+/g, '<span class="hd-num">$&</span>');
+    const g = document.getElementById('hdGreet');
+    if (g) g.innerHTML = '<b>' + w + '!</b><span class="hd-date">' + t + '</span>';
+    const d = document.getElementById('hdDay');
+    if (d) d.innerHTML = daysFor(dhaka).map(n => '<div>' + n + '</div>').join('');
+  }catch(e){}
+}
+
 (function init(){
   const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+  updateHeaderDate();                               // হেডারে শুভেচ্ছা, তারিখ ও দিবস
+  setInterval(updateHeaderDate, 30 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateHeaderDate(); });
   document.addEventListener('click', e => {      // ড্রপডাউনের বাইরে চাপলে বন্ধ
     const d = document.getElementById('asDD');
     if (d && d.classList.contains('open') && !d.contains(e.target)) d.classList.remove('open');
@@ -2402,25 +3087,215 @@ function toast(msg, type){
 <script>
   (function () {
     let startY = 0, startedAtTop = false, blocked = false;
+    const onHome = () => !!document.querySelector('#view-home.active');   // শুধু হোমপেজে রিফ্রেশ
     window.addEventListener('touchstart', (e) => {
       startY = e.touches[0].clientY;
-      startedAtTop = window.scrollY <= 0;
+      startedAtTop = onHome() && window.scrollY <= 0;
       blocked = !!(e.target.closest && e.target.closest('.modal-bg.show, input, textarea, select, .dd-menu'));
     }, { passive: true });
     window.addEventListener('touchend', (e) => {
-      if (!startedAtTop || blocked) return;
+      if (!startedAtTop || blocked || !onHome()) return;
       const dist = e.changedTouches[0].clientY - startY;
       if (dist > 120 && window.scrollY <= 0 && typeof refreshAll === 'function') refreshAll();
       startedAtTop = false;
     }, { passive: true });
   })();
 </script>
+<script>
+/* ============================================================
+   হেডারের লাইভ ওয়েদার সিন — ধামরাই
+   • আকাশ/মেঘ/বৃষ্টি/কুয়াশা/তারা — ডেমোর মতোই
+   • সূর্য: আসল সূর্যোদয়-সূর্যাস্ত ধরে উঠবে, দুপুরে সবচেয়ে ওপরে, সন্ধ্যায় নেমে ডুবে যাবে
+   • চাঁদ: সূর্যাস্ত থেকে সূর্যোদয় পর্যন্ত একইভাবে ওঠা-নামা
+   • নিচে ডানে ছোট লেখা: তাপমাত্রা (°C) ও আবহাওয়া
+   ============================================================ */
+(function(){
+  const LAT = 23.75, LON = 90.15;
+  const WX_URL = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code,is_day&daily=sunrise,sunset&timezone=Asia%2FDhaka`;
+  const $ = id => document.getElementById(id);
+  const bnd = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const SUN = { rise: 6, set: 18 };            // ইন্টারনেট না থাকলে সাধারণ ধরে নেওয়া সময়
+  let LAST = { code: 1, isDay: true, temp: null, has: false };
+
+  const hrNow = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
+  const hhmm = str => { const m = /T(\d\d):(\d\d)/.exec(str || ''); return m ? (+m[1] + (+m[2]) / 60) : null; };
+
+  function periodOfDay(){
+    const h = hrNow();
+    if (h < SUN.rise - 0.5 || h >= SUN.set + 0.5) return 'night';
+    if (h < SUN.rise + 3) return 'morning';
+    if (h >= SUN.set - 1.5) return 'evening';
+    return 'day';
+  }
+
+  function seasonOf(temp, code, month){
+    const rainy = [51,53,55,61,63,65,80,81,82,95,96,99].includes(code);
+    if ((month >= 10 || month <= 1) && temp < 24) return 'winter';
+    if (month >= 5 && month <= 9 && (rainy || temp > 28)) return 'monsoon';
+    if (month >= 2 && month <= 4 && temp >= 30) return 'summer';
+    if (month >= 9 && month <= 10) return 'autumn';
+    if (temp < 22) return 'winter';
+    if (temp > 32) return 'summer';
+    return 'autumn';
+  }
+
+  function weatherType(code){
+    if ([0,1].includes(code)) return 'clear';
+    if ([2,3].includes(code)) return 'cloudy';
+    if ([45,48].includes(code)) return 'fog';
+    if ([51,53,55,61,63,65,80,81,82].includes(code)) return 'rain';
+    if ([95,96,99].includes(code)) return 'storm';
+    return 'cloudy';
+  }
+
+  function weatherText(code, night){
+    if (code === 0) return night ? 'পরিষ্কার রাত' : 'পরিষ্কার আকাশ';
+    if (code === 1) return night ? 'প্রায় পরিষ্কার রাত' : 'প্রায় পরিষ্কার';
+    if (code === 2) return 'আংশিক মেঘলা';
+    if (code === 3) return 'মেঘলা আকাশ';
+    if (code === 45 || code === 48) return 'কুয়াশা';
+    if (code >= 51 && code <= 55) return 'গুঁড়ি গুঁড়ি বৃষ্টি';
+    if (code === 61) return 'হালকা বৃষ্টি';
+    if (code === 63 || code === 65) return 'বৃষ্টি';
+    if (code >= 80 && code <= 82) return 'বৃষ্টির ঝাপটা';
+    if (code >= 95) return 'বজ্রসহ বৃষ্টি';
+    return 'মেঘলা আকাশ';
+  }
+
+  function buildRain(count){
+    const box = $('wxRain'); box.innerHTML = '';
+    for (let i = 0; i < count; i++){
+      const d = document.createElement('div');
+      d.className = 'drop';
+      d.style.left = (Math.random() * 100) + '%';
+      d.style.height = (9 + Math.random() * 11) + 'px';
+      d.style.animationDuration = (0.5 + Math.random() * 0.45) + 's';
+      d.style.animationDelay = (Math.random() * 1.4) + 's';
+      box.appendChild(d);
+    }
+  }
+
+  function buildStars(){
+    const box = $('wxStars'); box.innerHTML = '';
+    for (let i = 0; i < 16; i++){
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.left = (4 + Math.random() * 92) + '%';
+      s.style.top = (4 + Math.random() * 58) + '%';
+      s.style.animationDelay = (Math.random() * 2.8) + 's';
+      s.style.width = s.style.height = (1.2 + Math.random() * 1.6) + 'px';
+      box.appendChild(s);
+    }
+  }
+
+  /* সূর্য/চাঁদের বাঁকা পথ: p = ০ (ওঠা) → ০.৫ (সবচেয়ে ওপরে) → ১ (ডুবে যাওয়া) */
+  function arc(el, p){
+    p = Math.max(0, Math.min(1, p));
+    const s = Math.sin(Math.PI * p);
+    el.style.right = 'auto';
+    el.style.left = (22 + 58 * p) + '%';
+    el.style.top  = (108 - 102 * s) + '%';      // নিচে (লুকানো) থেকে উঠে ওপরে, আবার নেমে লুকিয়ে যায়
+    el.classList.toggle('low', s < 0.4);        // দিগন্তের কাছে ছোট ও কমলা-লালচে
+  }
+
+  function placeCelestial(){
+    const sun = $('wxSun'), moon = $('wxMoon');
+    if (!sun || !moon) return;
+    const h = hrNow();
+    if (h >= SUN.rise && h <= SUN.set){
+      arc(sun, (h - SUN.rise) / (SUN.set - SUN.rise));
+    } else {
+      const nightLen = 24 - (SUN.set - SUN.rise);
+      const since = h > SUN.set ? (h - SUN.set) : (h + 24 - SUN.set);
+      arc(moon, since / nightLen);
+    }
+  }
+
+  function applyScene(code, isDay, temp){
+    const type = weatherType(code);
+    const period = periodOfDay();
+    const night = period === 'night' || !isDay;
+    const season = seasonOf(temp ?? 25, code, new Date().getMonth());
+
+    const sky = $('wxSky'), sun = $('wxSun'), moon = $('wxMoon'), stars = $('wxStars');
+    const rain = $('wxRain'), fog = $('wxFog'), wash = $('wxWash'), seasonEl = $('wxSeason');
+    const header = $('mainHeader');
+    const clouds = document.querySelectorAll('#wxClouds .cloud');
+
+    let skyKey = 's-cloudy-day';
+    if (type === 'storm') skyKey = 's-storm';
+    else if (type === 'rain') skyKey = night ? 's-rain-night' : 's-rain-day';
+    else if (type === 'fog') skyKey = night ? 's-fog-night' : 's-fog-day';
+    else if (type === 'cloudy') skyKey = night ? 's-cloudy-night' : 's-cloudy-day';
+    else {
+      if (period === 'morning') skyKey = 's-clear-morning';
+      else if (period === 'evening') skyKey = 's-clear-evening';
+      else if (night) skyKey = 's-clear-night';
+      else skyKey = 's-clear-day';
+    }
+    sky.className = 'wx-sky ' + skyKey;
+    header.dataset.sky = skyKey;
+    seasonEl.className = 'wx-season ' + season;
+
+    sun.classList.remove('show');
+    moon.classList.remove('show');
+    if (night) moon.classList.add('show');
+    else if (type === 'clear' || type === 'cloudy') sun.classList.add('show');
+    placeCelestial();
+
+    const heavy = (type === 'cloudy' || type === 'rain' || type === 'storm' || type === 'fog');
+    clouds.forEach((c, i) => {
+      c.classList.toggle('heavy', heavy);
+      c.classList.toggle('night', night);
+      if (type === 'clear' && !night && i === 3) c.classList.add('hide'); else c.classList.remove('hide');
+      c.style.opacity = heavy ? (night ? 0.5 : 0.78) : (night ? 0.3 : 0.55);
+    });
+
+    rain.classList.remove('show');
+    if (type === 'rain'){ buildRain(22); rain.classList.add('show'); }
+    else if (type === 'storm'){ buildRain(38); rain.classList.add('show'); }
+    fog.classList.toggle('show', type === 'fog');
+
+    stars.classList.remove('show');
+    if (night && (type === 'clear' || type === 'cloudy')){ buildStars(); stars.classList.add('show'); }
+
+    const dark = night || type === 'storm' || type === 'rain';
+    wash.className = 'wx-wash' + (dark ? ' dark' : '');
+    header.classList.remove('t-dark', 't-light');
+    header.classList.add(dark ? 't-light' : 't-dark');
+
+    // নিচে ডানে ছোট লেখা (আইকন ছাড়া)
+    const tx = $('hdWxTxt');
+    if (tx) tx.textContent = (LAST.has && temp != null) ? (bnd(Math.round(temp)) + '°C') : '';
+  }
+
+  async function loadWeather(){
+    if (document.hidden) return;
+    try {
+      const res = await fetch(WX_URL);
+      if (!res.ok) throw new Error('api');
+      const data = await res.json();
+      const cur = data.current || {};
+      const d = data.daily || {};
+      const r = hhmm(d.sunrise && d.sunrise[0]), s = hhmm(d.sunset && d.sunset[0]);
+      if (r != null && s != null && s > r){ SUN.rise = r; SUN.set = s; }
+      LAST = { code: cur.weather_code ?? 1, isDay: cur.is_day === 1, temp: cur.temperature_2m, has: true };
+      applyScene(LAST.code, LAST.isDay, LAST.temp);
+    } catch (e) {
+      const p = periodOfDay();
+      if (LAST.has) applyScene(LAST.code, p !== 'night', LAST.temp);
+      else applyScene(p === 'night' ? 0 : 1, p !== 'night', 24);
+    }
+  }
+
+  loadWeather();
+  setInterval(loadWeather, 3 * 60 * 1000);
+  setInterval(() => { if (!document.hidden){ placeCelestial(); } }, 60 * 1000);   // সূর্য ধীরে ধীরে সরবে
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadWeather(); });
+})();
+</script>
 </body>
 </html>
-
-
-
-
 
 
 
